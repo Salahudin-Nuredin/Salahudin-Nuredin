@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import avatar from "../5981142684883684645_119.jpg";
 
 const projects = [
+  {
+    title: "Tourism Landing Page",
+    href: "#",
+    description:
+      "Clean, responsive landing page for promoting destinations and travel experiences.",
+  },
   {
     title: "ProcuraFlow",
     href: "#",
@@ -10,22 +18,10 @@ const projects = [
       "Digital Public Procurement platform streamlining vendor registration, tender management, bid submission, and role-based access control.",
   },
   {
-    title: "Task Management System",
+    title: "Snake Game",
     href: "#",
     description:
-      "Productivity application featuring JWT authentication, task prioritization, deadlines, and team collaboration.",
-  },
-  {
-    title: "Authentication API",
-    href: "#",
-    description:
-      "Production-ready security module built with Spring Security, JWT authentication, and PostgreSQL.",
-  },
-  {
-    title: "AI Resume Builder",
-    href: "#",
-    description:
-      "Intelligent application helping users structure and craft optimized professional resumes.",
+      "Classic snake game implemented entirely in C++.",
   },
   {
     title: "Personal Portfolio",
@@ -63,11 +59,13 @@ const stack = [
 ];
 
 const contacts = [
-  { label: "GitHub", href: "https://github.com/salahudin" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/salahudin" },
-  { label: "Email", href: "mailto:salahudin@example.com" },
-  { label: "Telegram", href: "https://t.me/salahudin" },
-  { label: "Download Resume", href: "/resume.pdf" },
+  { label: "GitHub", href: "https://github.com/Salah7x-cod" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/salahudin-nuredin-a98b583ab",
+  },
+  { label: "Email", href: "mailto:Salahudin.al.ayubii63@gmail.com" },
+  { label: "Telegram", href: "https://t.me/salahudin_al_hebeshi" },
 ];
 
 function ThemeToggle() {
@@ -122,9 +120,21 @@ function InlineLink({
   href: string;
   children: React.ReactNode;
 }) {
+  const isEmpty = !href || href === "#";
+
+  if (isEmpty) {
+    return (
+      <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-neutral-100 dark:decoration-neutral-600">
+        {children}
+      </span>
+    );
+  }
+
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
     >
       {children}
@@ -132,158 +142,212 @@ function InlineLink({
   );
 }
 
+function Reveal({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900 transition-colors dark:bg-neutral-950 dark:text-neutral-100">
-      <main className="mx-auto max-w-2xl px-6 py-16 sm:py-20">
+    <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-500 dark:bg-neutral-950 dark:text-neutral-100">
+      <main className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
         {/* Header */}
-        <header className="mb-10 flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-200 text-sm font-medium text-neutral-600 grayscale dark:bg-neutral-800 dark:text-neutral-300"
-              aria-hidden
-            >
-              SN
+        <Reveal>
+          <header className="mb-12 flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <Image
+                src={avatar}
+                alt="Salahudin Nuredin"
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded-full object-cover grayscale"
+                priority
+              />
+              <div>
+                <h1 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                  Salahudin Nuredin
+                </h1>
+                <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">
+                  Computer Science Student • Full-Stack Developer • Open Source
+                  Contributor
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-                Salahudin Nuredin
-              </h1>
-              <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">
-                Computer Science Student • Full-Stack Developer • Open Source
-                Contributor
-              </p>
-            </div>
-          </div>
-          <ThemeToggle />
-        </header>
+            <ThemeToggle />
+          </header>
+        </Reveal>
 
         {/* Intro */}
-        <section className="space-y-4 text-[15px] leading-relaxed text-neutral-800 dark:text-neutral-200">
-          <p>
-            I build modern web applications with Java Spring Boot, React,
-            PostgreSQL, and cloud-ready technologies. I&apos;m passionate about
-            solving real-world problems through software, contributing to open
-            source, and continuously improving as an engineer.
-          </p>
-          <p>
-            I believe software should solve real problems. I&apos;m a Computer
-            Science student from Ethiopia focused on backend engineering,
-            scalable systems, and building software that creates meaningful
-            impact.
-          </p>
-        </section>
+        <Reveal>
+          <section className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
+            <p>
+              I build modern web applications with Java Spring Boot, React,
+              PostgreSQL, and cloud-ready technologies. I&apos;m passionate about
+              solving real-world problems through software, contributing to open
+              source, and continuously improving as an engineer.
+            </p>
+            <p>
+              I believe software should solve real problems. I&apos;m a Computer
+              Science student from Ethiopia focused on backend engineering,
+              scalable systems, and building software that creates meaningful
+              impact.
+            </p>
+          </section>
+        </Reveal>
 
         <div
-          className="my-12 h-px w-8 bg-neutral-200 dark:bg-neutral-700"
+          className="my-14 h-px w-8 bg-neutral-200 dark:bg-neutral-700"
           aria-hidden
         />
 
         {/* Currently */}
-        <section className="mb-14">
-          <SectionLabel>Currently</SectionLabel>
-          <div className="space-y-4 text-[15px] leading-relaxed text-neutral-800 dark:text-neutral-200">
-            <p>
-              Building{" "}
-              <InlineLink href="#">ProcuraFlow</InlineLink> — A Digital Public
-              Procurement &amp; Tender Management System designed to increase
-              transparency and accountability in public tender management. Built
-              with Java Spring Boot, React, PostgreSQL, Docker, JWT, and
-              Tailwind CSS.
-            </p>
-            <p>
-              Focused on Backend Development (Spring Boot), System Design, Open
-              Source, and AI-powered Applications.
-            </p>
-          </div>
-        </section>
+        <Reveal>
+          <section className="mb-16">
+            <SectionLabel>Currently</SectionLabel>
+            <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
+              <p>
+                Building <InlineLink href="">ProcuraFlow</InlineLink> — A
+                Digital Public Procurement &amp; Tender Management System
+                designed to increase transparency and accountability in public
+                tender management. Built with Java Spring Boot, React,
+                PostgreSQL, Docker, JWT, and Tailwind CSS.
+              </p>
+              <p>
+                Focused on Backend Development (Spring Boot), System Design,
+                Open Source, and AI-powered Applications.
+              </p>
+            </div>
+          </section>
+        </Reveal>
 
         {/* Projects */}
-        <section className="mb-14">
-          <SectionLabel>Projects</SectionLabel>
-          <ul className="space-y-8">
-            {projects.map((project) => (
-              <li
-                key={project.title}
-                className="text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400"
-              >
-                <a
-                  href={project.href}
-                  className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
+        <Reveal>
+          <section className="mb-16">
+            <SectionLabel>Projects</SectionLabel>
+            <ul className="space-y-9">
+              {projects.map((project) => (
+                <li
+                  key={project.title}
+                  className="text-[15px] leading-[1.8] text-neutral-500 dark:text-neutral-400"
                 >
-                  {project.title}
-                </a>
-                <span> — {project.description}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+                  <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-neutral-100 dark:decoration-neutral-600">
+                    {project.title}
+                  </span>
+                  <span> — {project.description}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
 
         {/* Technical Stack */}
-        <section className="mb-14">
-          <SectionLabel>Technical Stack</SectionLabel>
-          <div className="space-y-3 text-[15px] leading-relaxed">
-            {stack.map((row) => (
-              <p key={row.label}>
-                <span className="text-neutral-500 dark:text-neutral-400">
-                  {row.label}:
-                </span>{" "}
-                <span className="text-neutral-900 dark:text-neutral-100">
-                  {row.items}
-                </span>
-              </p>
-            ))}
-          </div>
-        </section>
+        <Reveal>
+          <section className="mb-16">
+            <SectionLabel>Technical Stack</SectionLabel>
+            <div className="space-y-3.5 text-[15px] leading-[1.8]">
+              {stack.map((row) => (
+                <p key={row.label}>
+                  <span className="text-neutral-500 dark:text-neutral-400">
+                    {row.label}:
+                  </span>{" "}
+                  <span className="text-neutral-900 dark:text-neutral-100">
+                    {row.items}
+                  </span>
+                </p>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
         {/* Background */}
-        <section className="mb-14">
-          <SectionLabel>Background</SectionLabel>
-          <div className="space-y-4 text-[15px] leading-relaxed text-neutral-800 dark:text-neutral-200">
-            <p>
-              Certifications include CS50 Introduction to Computer Science,
-              freeCodeCamp Responsive Web Design, freeCodeCamp JavaScript
-              Algorithms and Data Structures, and Ethio Coders Certificates.
-            </p>
-            <p>
-              Moving from core full-stack foundations toward distributed
-              systems, cloud architecture, and open-source contributions.
-            </p>
-          </div>
-        </section>
+        <Reveal>
+          <section className="mb-16">
+            <SectionLabel>Background</SectionLabel>
+            <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
+              <p>
+                Certifications include CS50 Introduction to Computer Science,
+                freeCodeCamp Responsive Web Design, freeCodeCamp JavaScript
+                Algorithms and Data Structures, and Ethio Coders Certificates.
+              </p>
+              <p>
+                Moving from core full-stack foundations toward distributed
+                systems, cloud architecture, and open-source contributions.
+              </p>
+            </div>
+          </section>
+        </Reveal>
 
         {/* Contact */}
-        <section className="mb-16">
-          <SectionLabel>Contact</SectionLabel>
-          <p className="text-[15px] leading-relaxed text-neutral-900 dark:text-neutral-100">
-            {contacts.map((contact, index) => (
-              <span key={contact.label}>
-                <a
-                  href={contact.href}
-                  target={contact.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    contact.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
-                >
-                  {contact.label}
-                </a>
-                {index < contacts.length - 2 && ", "}
-                {index === contacts.length - 2 && " or "}
-              </span>
-            ))}
-          </p>
-        </section>
+        <Reveal>
+          <section className="mb-16">
+            <SectionLabel>Contact</SectionLabel>
+            <p className="text-[15px] leading-[1.8] text-neutral-900 dark:text-neutral-100">
+              {contacts.map((contact, index) => (
+                <span key={contact.label}>
+                  <a
+                    href={contact.href}
+                    target={
+                      contact.href.startsWith("http") ? "_blank" : undefined
+                    }
+                    rel={
+                      contact.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
+                  >
+                    {contact.label}
+                  </a>
+                  {index < contacts.length - 2 && ", "}
+                  {index === contacts.length - 2 && " or "}
+                </span>
+              ))}
+            </p>
+          </section>
+        </Reveal>
 
         {/* Footer */}
-        <footer className="border-t border-neutral-100 pt-8 dark:border-neutral-800">
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
-            © {new Date().getFullYear()} — Building software that solves real
-            problems.
-          </p>
-        </footer>
+        <Reveal>
+          <footer className="border-t border-neutral-100 pt-8 dark:border-neutral-800">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              © {new Date().getFullYear()} — Building software that solves real
+              problems.
+            </p>
+          </footer>
+        </Reveal>
       </main>
     </div>
   );
