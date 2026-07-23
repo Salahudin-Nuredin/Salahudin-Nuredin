@@ -7,13 +7,13 @@ import avatar from "../5981142684883684645_119.jpg";
 const projects = [
   {
     title: "Tourism Landing Page",
-    href: "#",
+    href: "https://tourism-landing-page-ten.vercel.app/",
     description:
       "Clean, responsive landing page for promoting destinations and travel experiences.",
   },
   {
     title: "ProcuraFlow",
-    href: "#",
+    href: "https://public-procurement-system-101.vercel.app/",
     description:
       "Digital Public Procurement platform streamlining vendor registration, tender management, bid submission, and role-based access control.",
   },
@@ -25,7 +25,7 @@ const projects = [
   },
   {
     title: "Personal Portfolio",
-    href: "#",
+    href: "https://portifolio-livid-zeta.vercel.app/",
     description:
       "Fully responsive editorial personal portfolio built using React and Tailwind CSS.",
   },
@@ -239,8 +239,11 @@ export default function Portfolio() {
             <SectionLabel>Currently</SectionLabel>
             <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
               <p>
-                Building <InlineLink href="">ProcuraFlow</InlineLink> — A
-                Digital Public Procurement &amp; Tender Management System
+                Building{" "}
+                <InlineLink href="https://public-procurement-system-101.vercel.app/">
+                  ProcuraFlow
+                </InlineLink>{" "}
+                — A Digital Public Procurement &amp; Tender Management System
                 designed to increase transparency and accountability in public
                 tender management. Built with Java Spring Boot, React,
                 PostgreSQL, Docker, JWT, and Tailwind CSS.
@@ -263,9 +266,20 @@ export default function Portfolio() {
                   key={project.title}
                   className="text-[15px] leading-[1.8] text-neutral-500 dark:text-neutral-400"
                 >
-                  <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-neutral-100 dark:decoration-neutral-600">
-                    {project.title}
-                  </span>
+                  {project.href && project.href !== "#" ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-neutral-100 dark:decoration-neutral-600">
+                      {project.title}
+                    </span>
+                  )}
                   <span> — {project.description}</span>
                 </li>
               ))}
