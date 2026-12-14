@@ -1,69 +1,46 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import avatar from "../5981142684883684645_119.jpg";
 
 const projects = [
   {
-    title: "Tourism Landing Page",
-    href: "https://tourism-landing-page-ten.vercel.app/",
+    title: "NextLine",
+    href: "",
     description:
-      "Clean, responsive landing page for promoting destinations and travel experiences.",
+      "Recruitment and manpower agency management system for Ethiopia, East Africa, and GCC recruitment workflows. Built with React, TypeScript, Tailwind CSS, NestJS, Prisma, and PostgreSQL.",
+  },
+  {
+    title: "EthiStat",
+    href: "",
+    description:
+      "Python command-line tool for statistical analysis, built as my CS50P final project. It reads CSV data, calculates descriptive statistics, and generates a JSON income report, with tests covering the calculations and the data handling.",
   },
   {
     title: "ProcuraFlow",
     href: "https://public-procurement-system-101.vercel.app/",
     description:
-      "Digital Public Procurement platform streamlining vendor registration, tender management, bid submission, and role-based access control.",
-  },
-  {
-    title: "Snake Game",
-    href: "#",
-    description:
-      "Classic snake game implemented entirely in C++.",
-  },
-  {
-    title: "Personal Portfolio",
-    href: "https://portifolio-livid-zeta.vercel.app/",
-    description:
-      "Fully responsive editorial personal portfolio built using React and Tailwind CSS.",
+      "Digital public procurement and tender management system, built to make procurement and tender workflows easier to handle consistently.",
   },
 ];
 
-const stack = [
+const skills = [
   {
-    label: "Languages",
-    items: "Java, JavaScript, TypeScript, Python, SQL, HTML, CSS",
+    label: "Core",
+    items: "Python, React, Node.js",
   },
   {
-    label: "Frontend",
-    items: "React, Vite, Tailwind CSS, Shadcn UI",
+    label: "Also working with",
+    items:
+      "TypeScript, JavaScript, HTML, CSS, Tailwind CSS, NestJS, PostgreSQL, Prisma, Git & GitHub, Docker",
   },
   {
-    label: "Backend",
-    items: "Spring Boot, Spring Security, REST APIs, JWT Authentication",
-  },
-  {
-    label: "Database",
-    items: "PostgreSQL",
-  },
-  {
-    label: "Tools & Ecosystem",
-    items: "Git, GitHub, Docker, IntelliJ IDEA, VS Code, Postman",
-  },
-  {
-    label: "Currently Learning",
-    items: "Kubernetes, AWS, Microservices, CI/CD, Redis, System Design",
+    label: "Currently exploring",
+    items: "Data science and machine learning",
   },
 ];
 
 const contacts = [
-  { label: "GitHub", href: "https://github.com/Salah7x-cod" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/salahudin-nuredin-a98b583ab",
-  },
+  { label: "GitHub", href: "https://github.com/Salahudin-Nuredin" },
   { label: "Email", href: "mailto:Salahudin.al.ayubii63@gmail.com" },
   { label: "Telegram", href: "https://t.me/salahudin_al_hebeshi" },
 ];
@@ -184,25 +161,22 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-500 dark:bg-neutral-950 dark:text-neutral-100">
       <main className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
-        {/* Header */}
+        {/* Hero */}
         <Reveal>
           <header className="mb-12 flex items-start justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <Image
-                src={avatar}
-                alt="Salahudin Nuredin"
-                width={48}
-                height={48}
-                className="h-12 w-12 shrink-0 rounded-full object-cover grayscale"
-                priority
-              />
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 text-lg font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+              >
+                S
+              </span>
               <div>
                 <h1 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
                   Salahudin Nuredin
                 </h1>
                 <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">
-                  Computer Science Student • Full-Stack Developer • Open Source
-                  Contributor
+                  Information Systems Student | Software Developer
                 </p>
               </div>
             </div>
@@ -210,20 +184,12 @@ export default function Portfolio() {
           </header>
         </Reveal>
 
-        {/* Intro */}
         <Reveal>
           <section className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
             <p>
-              I build modern web applications with Java Spring Boot, React,
-              PostgreSQL, and cloud-ready technologies. I&apos;m passionate about
-              solving real-world problems through software, contributing to open
-              source, and continuously improving as an engineer.
-            </p>
-            <p>
-              I believe software should solve real problems. I&apos;m a Computer
-              Science student from Ethiopia focused on backend engineering,
-              scalable systems, and building software that creates meaningful
-              impact.
+              Second-year Information Systems student at Ethiopian Public Service
+              University, Ethiopia, and a software developer building web
+              applications with Python, React, and Node.js.
             </p>
           </section>
         </Reveal>
@@ -233,66 +199,42 @@ export default function Portfolio() {
           aria-hidden
         />
 
-        {/* Currently */}
+        {/* About Me */}
         <Reveal>
           <section className="mb-16">
-            <SectionLabel>Currently</SectionLabel>
+            <SectionLabel>About Me</SectionLabel>
             <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
               <p>
-                Building{" "}
-                <InlineLink href="https://public-procurement-system-101.vercel.app/">
-                  ProcuraFlow
-                </InlineLink>{" "}
-                — A Digital Public Procurement &amp; Tender Management System
-                designed to increase transparency and accountability in public
-                tender management. Built with Java Spring Boot, React,
-                PostgreSQL, Docker, JWT, and Tailwind CSS.
+                I&apos;m studying Information Systems at Ethiopian Public Service
+                University, and I work primarily as a software developer. Most of
+                what I build starts with a workflow that is currently handled
+                badly somewhere — recruitment paperwork, procurement records,
+                statistical analysis — and ends with software that handles it
+                properly.
               </p>
               <p>
-                Focused on Backend Development (Spring Boot), System Design,
-                Open Source, and AI-powered Applications.
+                My core technologies are Python, React, and Node.js. Around them I
+                work with TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL,
+                Git, and Docker, depending on what the project actually needs. I
+                prefer reading the real requirements carefully over guessing, and
+                I try to keep what I ship honest about what it does.
+              </p>
+              <p>
+                Data science and machine learning are emerging interests of mine.
+                I&apos;m studying them and experimenting with statistical tooling,
+                but I don&apos;t present them as areas of established professional
+                expertise.
               </p>
             </div>
           </section>
         </Reveal>
 
-        {/* Projects */}
+        {/* Technical Skills */}
         <Reveal>
           <section className="mb-16">
-            <SectionLabel>Projects</SectionLabel>
-            <ul className="space-y-9">
-              {projects.map((project) => (
-                <li
-                  key={project.title}
-                  className="text-[15px] leading-[1.8] text-neutral-500 dark:text-neutral-400"
-                >
-                  {project.href && project.href !== "#" ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
-                    >
-                      {project.title}
-                    </a>
-                  ) : (
-                    <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-neutral-100 dark:decoration-neutral-600">
-                      {project.title}
-                    </span>
-                  )}
-                  <span> — {project.description}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Reveal>
-
-        {/* Technical Stack */}
-        <Reveal>
-          <section className="mb-16">
-            <SectionLabel>Technical Stack</SectionLabel>
+            <SectionLabel>Technical Skills</SectionLabel>
             <div className="space-y-3.5 text-[15px] leading-[1.8]">
-              {stack.map((row) => (
+              {skills.map((row) => (
                 <p key={row.label}>
                   <span className="text-neutral-500 dark:text-neutral-400">
                     {row.label}:
@@ -306,19 +248,52 @@ export default function Portfolio() {
           </section>
         </Reveal>
 
-        {/* Background */}
+        {/* Featured Projects */}
         <Reveal>
           <section className="mb-16">
-            <SectionLabel>Background</SectionLabel>
+            <SectionLabel>Featured Projects</SectionLabel>
+            <ul className="space-y-9">
+              {projects.map((project) => (
+                <li
+                  key={project.title}
+                  className="text-[15px] leading-[1.8] text-neutral-500 dark:text-neutral-400"
+                >
+                  <InlineLink href={project.href}>{project.title}</InlineLink>
+                  <span> — {project.description}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+
+        {/* Open Source */}
+        <Reveal>
+          <section className="mb-16">
+            <SectionLabel>Open Source</SectionLabel>
             <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
               <p>
-                Certifications include CS50 Introduction to Computer Science,
-                freeCodeCamp Responsive Web Design, freeCodeCamp JavaScript
-                Algorithms and Data Structures, and Ethio Coders Certificates.
+                <InlineLink href="https://github.com/Eskolx-labs/stateskol">
+                  Stateskol
+                </InlineLink>{" "}
+                is an open-source project that rebuilds statistics and machine
+                learning in pure Python, maintained by the Eskolx Labs team. I
+                contribute to it as an outside contributor through pull requests —
+                I didn&apos;t start the project and don&apos;t own it.
               </p>
               <p>
-                Moving from core full-stack foundations toward distributed
-                systems, cloud architecture, and open-source contributions.
+                My contribution so far is the descriptive statistics work:{" "}
+                <InlineLink href="https://github.com/Eskolx-labs/stateskol/pull/14">
+                  a pull request
+                </InlineLink>{" "}
+                adding the mean, median, and mode implementations, with{" "}
+                <span className="text-neutral-900 dark:text-neutral-100">
+                  focused tests
+                </span>{" "}
+                for ordinary and boundary cases, negative and decimal values, and
+                input immutability, plus results cross-checked against NumPy. The
+                shared input-contract and validation decisions for the module are
+                still being agreed with the maintainers, so that part is in
+                progress rather than settled.
               </p>
             </div>
           </section>
@@ -347,6 +322,7 @@ export default function Portfolio() {
                   </a>
                   {index < contacts.length - 2 && ", "}
                   {index === contacts.length - 2 && " or "}
+                  {index === contacts.length - 1 && "."}
                 </span>
               ))}
             </p>
@@ -357,8 +333,7 @@ export default function Portfolio() {
         <Reveal>
           <footer className="border-t border-neutral-100 pt-8 dark:border-neutral-800">
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              © {new Date().getFullYear()} — Building software that solves real
-              problems.
+              © {new Date().getFullYear()} — Salahudin Nuredin
             </p>
           </footer>
         </Reveal>

@@ -1,6 +1,7 @@
 # Salahudin Nuredin — Portfolio
 
-Ultra-minimalist editorial portfolio built with Next.js and Tailwind CSS.
+Minimalist editorial portfolio built with Next.js 15, React 19, TypeScript and
+Tailwind CSS 4.
 
 ## Getting started
 
@@ -9,10 +10,31 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000/Salahudin-Nuredin](http://localhost:3000/Salahudin-Nuredin)
+(the dev server uses the same base path as the deployed site).
 
-## Customize
+## Static export
 
-- Update contact links in `src/components/portfolio.tsx`
-- Add your photo as `public/avatar.jpg` and wire it in the header
-- Drop your resume at `public/resume.pdf`
+The site is a fully static export, so no Node.js runtime is required to host it.
+
+```bash
+npm run build
+```
+
+The generated site is written to `out/`.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the export and
+publishes `out/` to GitHub Pages. The repository must have **Settings → Pages →
+Build and deployment → Source** set to **GitHub Actions**.
+
+The expected URL is <https://salahudin-nuredin.github.io/Salahudin-Nuredin/>.
+
+`basePath` in `next.config.ts` must match the repository name. If the repository is
+renamed, update that value too.
+
+## Content
+
+- Page content and section copy live in `src/components/portfolio.tsx`.
+- Site metadata lives in `src/app/layout.tsx`.

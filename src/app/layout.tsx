@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Salahudin Nuredin — Full-Stack Developer",
+  title: "Salahudin Nuredin — Software Developer",
   description:
-    "Computer Science student and full-stack developer building modern web applications with Java Spring Boot, React, PostgreSQL, and cloud-ready technologies.",
+    "Information Systems student at Ethiopian Public Service University and software developer building web applications with Python, React, and Node.js.",
 };
 
 export default function RootLayout({
