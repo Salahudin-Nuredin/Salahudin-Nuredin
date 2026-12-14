@@ -6,9 +6,26 @@
   --font-sans: var(--font-geist-sans);
 }
 
+/* Charcoal palette used only by dark-mode utilities. */
+@theme {
+  --color-charcoal-100: #e8eaed;
+  --color-charcoal-200: #dcdfe3;
+  --color-charcoal-400: #aeb3ba;
+  --color-charcoal-600: #4a4f55;
+  --color-charcoal-700: #3c4045;
+  --color-charcoal-800: #32353a;
+  --color-charcoal-900: #292b2f;
+  --color-charcoal-950: #202124;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 2rem;
+  background-color: #ffffff;
+}
+
+html.dark {
+  background-color: var(--color-charcoal-950);
 }
 
 @media (prefers-reduced-motion: reduce) {

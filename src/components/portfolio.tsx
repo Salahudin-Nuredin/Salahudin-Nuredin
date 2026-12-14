@@ -64,7 +64,7 @@ function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <span className="text-sm text-neutral-500 dark:text-neutral-400">
+      <span className="text-sm text-neutral-500 dark:text-charcoal-400">
         dark
       </span>
     );
@@ -74,7 +74,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="text-sm text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+      className="text-sm text-neutral-500 transition-colors hover:text-neutral-900 dark:text-charcoal-400 dark:hover:text-charcoal-100"
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
     >
       {theme === "light" ? "dark" : "light"}
@@ -84,7 +84,7 @@ function ThemeToggle() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-4 text-sm font-normal text-neutral-500 dark:text-neutral-400">
+    <h2 className="mb-4 text-sm font-normal text-neutral-500 dark:text-charcoal-400">
       {children}
     </h2>
   );
@@ -101,7 +101,7 @@ function InlineLink({
 
   if (isEmpty) {
     return (
-      <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-neutral-100 dark:decoration-neutral-600">
+      <span className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 dark:text-charcoal-100 dark:decoration-charcoal-600">
         {children}
       </span>
     );
@@ -112,7 +112,7 @@ function InlineLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
+      className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-charcoal-100 dark:decoration-charcoal-600 dark:hover:decoration-charcoal-200"
     >
       {children}
     </a>
@@ -159,7 +159,7 @@ function Reveal({
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-500 dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-500 dark:bg-charcoal-950 dark:text-charcoal-100">
       <main className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
         {/* Hero */}
         <Reveal>
@@ -167,15 +167,15 @@ export default function Portfolio() {
             <div className="flex items-center gap-3.5">
               <span
                 aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 text-lg font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 text-lg font-medium text-neutral-700 dark:border-charcoal-700 dark:bg-charcoal-900 dark:text-charcoal-200"
               >
                 S
               </span>
               <div>
-                <h1 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                <h1 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-charcoal-100">
                   Salahudin Nuredin
                 </h1>
-                <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">
+                <p className="mt-0.5 text-sm text-neutral-500 dark:text-charcoal-400">
                   Information Systems Student | Software Developer
                 </p>
               </div>
@@ -185,7 +185,7 @@ export default function Portfolio() {
         </Reveal>
 
         <Reveal>
-          <section className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
+          <section className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-charcoal-200">
             <p>
               Second-year Information Systems student at Ethiopian Public Service
               University, Ethiopia, and a software developer building web
@@ -195,7 +195,7 @@ export default function Portfolio() {
         </Reveal>
 
         <div
-          className="my-14 h-px w-8 bg-neutral-200 dark:bg-neutral-700"
+          className="my-14 h-px w-8 bg-neutral-200 dark:bg-charcoal-700"
           aria-hidden
         />
 
@@ -203,7 +203,7 @@ export default function Portfolio() {
         <Reveal>
           <section className="mb-16">
             <SectionLabel>About Me</SectionLabel>
-            <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
+            <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-charcoal-200">
               <p>
                 I&apos;m studying Information Systems at Ethiopian Public Service
                 University, and I work primarily as a software developer. Most of
@@ -236,10 +236,10 @@ export default function Portfolio() {
             <div className="space-y-3.5 text-[15px] leading-[1.8]">
               {skills.map((row) => (
                 <p key={row.label}>
-                  <span className="text-neutral-500 dark:text-neutral-400">
+                  <span className="text-neutral-500 dark:text-charcoal-400">
                     {row.label}:
                   </span>{" "}
-                  <span className="text-neutral-900 dark:text-neutral-100">
+                  <span className="text-neutral-900 dark:text-charcoal-100">
                     {row.items}
                   </span>
                 </p>
@@ -256,7 +256,7 @@ export default function Portfolio() {
               {projects.map((project) => (
                 <li
                   key={project.title}
-                  className="text-[15px] leading-[1.8] text-neutral-500 dark:text-neutral-400"
+                  className="text-[15px] leading-[1.8] text-neutral-500 dark:text-charcoal-400"
                 >
                   <InlineLink href={project.href}>{project.title}</InlineLink>
                   <span> — {project.description}</span>
@@ -270,7 +270,7 @@ export default function Portfolio() {
         <Reveal>
           <section className="mb-16">
             <SectionLabel>Open Source</SectionLabel>
-            <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
+            <div className="space-y-5 text-[15px] leading-[1.8] text-neutral-800 dark:text-charcoal-200">
               <p>
                 <InlineLink href="https://github.com/Eskolx-labs/stateskol">
                   Stateskol
@@ -286,7 +286,7 @@ export default function Portfolio() {
                   a pull request
                 </InlineLink>{" "}
                 adding the mean, median, and mode implementations, with{" "}
-                <span className="text-neutral-900 dark:text-neutral-100">
+                <span className="text-neutral-900 dark:text-charcoal-100">
                   focused tests
                 </span>{" "}
                 for ordinary and boundary cases, negative and decimal values, and
@@ -303,7 +303,7 @@ export default function Portfolio() {
         <Reveal>
           <section className="mb-16">
             <SectionLabel>Contact</SectionLabel>
-            <p className="text-[15px] leading-[1.8] text-neutral-900 dark:text-neutral-100">
+            <p className="text-[15px] leading-[1.8] text-neutral-900 dark:text-charcoal-100">
               {contacts.map((contact, index) => (
                 <span key={contact.label}>
                   <a
@@ -316,7 +316,7 @@ export default function Portfolio() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:decoration-neutral-600 dark:hover:decoration-neutral-200"
+                    className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:decoration-charcoal-600 dark:hover:decoration-charcoal-200"
                   >
                     {contact.label}
                   </a>
@@ -331,8 +331,8 @@ export default function Portfolio() {
 
         {/* Footer */}
         <Reveal>
-          <footer className="border-t border-neutral-100 pt-8 dark:border-neutral-800">
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+          <footer className="border-t border-neutral-100 pt-8 dark:border-charcoal-700">
+            <p className="text-sm text-neutral-500 dark:text-charcoal-400">
               © {new Date().getFullYear()} — Salahudin Nuredin
             </p>
           </footer>
